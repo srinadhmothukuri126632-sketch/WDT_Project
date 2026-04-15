@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Departments - MediCare Pro</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <i class="bi bi-hospital-fill me-2 fs-3"></i>
+                <span class="fw-bold">MediCare Pro</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="patients.html">Patients</a></li>
+                    <li class="nav-item"><a class="nav-link" href="doctors.html">Doctors</a></li>
+                    <li class="nav-item"><a class="nav-link" href="appointments.html">Appointments</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="departments.html">Departments</a></li>
+                    <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+                <div class="ms-lg-3 mt-2 mt-lg-0">
+                    <a href="login.html" class="btn btn-light btn-sm">Login</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h1 class="fw-bold mb-2">Our Departments</h1>
+                    <p class="mb-0 text-white-50">Specialized healthcare departments with expert medical teams</p>
+                </div>
+                <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
+                    <button class="btn btn-light" data-bs-toggle="modal" data-bs-target="#addDepartmentModal">
+                        <i class="bi bi-plus-lg me-2"></i>Add Department
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Department Stats -->
+    <section class="py-4 bg-light">
+        <div class="container">
+            <div class="row g-3">
+                <div class="col-lg-3 col-md-6">
+                    <div class="stats-card">
+                        <i class="bi bi-building-fill text-primary fs-2 mb-2"></i>
+                        <div class="stats-number">25</div>
+                        <p class="text-muted mb-0">Total Departments</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="stats-card">
+                        <i class="bi bi-person-badge-fill text-success fs-2 mb-2"></i>
+                        <div class="stats-number text-success">186</div>
+                        <p class="text-muted mb-0">Medical Staff</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="stats-card">
+                        <i class="bi bi-bed-fill text-info fs-2 mb-2"></i>
+                        <div class="stats-number text-info">450</div>
+                        <p class="text-muted mb-0">Total Beds</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="stats-card">
+                        <i class="bi bi-clipboard2-pulse-fill text-warning fs-2 mb-2"></i>
+                        <div class="stats-number text-warning">12</div>
+                        <p class="text-muted mb-0">Operating Rooms</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Departments Grid -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row g-4">
+                <!-- Cardiology -->
+                <div class="col-lg-6">
+                    <div class="department-card card border-0 shadow-sm h-100">
+                        <div class="card-body p-4">
+                            <div class="d-flex align-items-start">
+                                <div class="dept-icon bg-danger bg-opacity-10 rounded-3 me-4">
+                                    <i class="bi bi-heart-pulse-fill text-danger fs-1"></i>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <div class="d-flex justify-content-between align-items-start">
+                                        <div>
+                                            <h4 class="fw-bold mb-1">Cardiology</h4>
+                                            <p class="text-muted mb-2">Heart & Cardiovascular Care</p>
+                                        </div>
+                                        <span class="badge bg-success">Active</span>
+                                    </div>
+                                    <p class="text-muted mb-3">Comprehensive cardiac care including diagnostics, interventional procedures, and cardiac surgery. Our team of cardiologists provides world-class treatment for all heart conditions.</p>
+                                    <div class="row g-2 mb-3">
+                                        <div class="col-6">
+                                            <small class="text-muted d-block">Doctors</small>
+                                            <span class="fw-bold">12 Specialists</span>
+                                        </div>
+                                        <div class="col-6">
+                                            <small class="text-muted d-block">Beds</small>
+                                            <span class="fw-bold">45 Beds</span>
+                                        </div>
+                                        <div class="col-6">
+                                            <small class="text-muted d-block">Patients/Month</small>
+                                            <span class="fw-bold">850+</span>
+                                        </div>
+                                        <div class="col-6">
+                                            <small class="text-muted d-block">Success Rate</small>
+                                            <span class="fw-bold text-success">98.5%</span>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex gap-2">
+                                        <a href="doctors.html" class="btn btn-outline-danger btn-sm">View Doctors</a>
+                                        <a href="appointments.html" class="btn btn-danger btn-sm">Book Appointment</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Neurology -->
+                <div class="col-lg-6">
+                    <div class="department-card card border-0 shadow-sm h-100">
+                        <div class="card-body p-4">
+                            <div class="d-flex align-items-start">
+                                <div class="dept-icon bg-primary bg-opacity-10 rounded-3 me-4">
+                                    <i class="bi bi-brain text-primary fs-1"></i>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <div class="d-flex justify-content-between align-items-start">
+                                        <div>
+                                            <h4 class="fw-bold mb-1">Neurology</h4>
+                                            <p class="text-muted mb-2">Brain & Nervous System</p>
+                                        </div>
+                                        <span class="badge bg-success">Active</span>
+                                    </div>
+                                    <p class="text-muted mb-3">Advanced neurological care for stroke, epilepsy, Parkinson's, and other brain disorders. Equipped with state-of-the-art neuroimaging and surgical facilities.</p>
+                                    <div class="row g-2 mb-3">
+                                        <div class="col-6">
+                                            <small class="text-muted d-block">Doctors</small>
+                                            <span class="fw-bold">8 Specialists</span>
+                                        </div>
+                                        <div class="col-6">
+                                            <small class="text-muted d-block">Beds</small>
+                                            <span class="fw-bold">32 Beds</span>
+                                        </div>
+                                        <div class="col-6">
+                                            <small class="text-muted d-block">Patients/Month</small>
+                                            <span class="fw-bold">620+</span>
+                                        </div>
+                                        <div class="col-6">
+                                            <small class="text-muted d-block">Success Rate</small>
+                                            <span class="fw-bold text-success">96.8%</span>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex gap-2">
+                                        <a href="doctors.html" class="btn btn-outline-primary btn-sm">View Doctors</a>
+                                        <a href="appointments.html" class="btn btn-primary btn-sm">Book Appointment</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Orthopedics -->
+                <div class="col-lg-6">
+                    <div class="department-card card border-0 shadow-sm h-100">
+                        <div class="card-body p-4">
+                            <div class="d-flex align-items-start">
+                                <div class="dept-icon bg-success bg-opacity-10 rounded-3 me-4">
+                                    <i class="bi bi-bone text-success fs-1"></i>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <div class="d-flex justify-content-between align-items-start">
+                                        <div>
+                                            <h4 class="fw-bold mb-1">Orthopedics</h4>
+                                            <p class="text-muted mb-2">Bones, Joints & Muscles</p>
+                                        </div>
+                                        <span class="badge bg-success">Active</span>
+                                    </div>
+                                    <p class="text-muted mb-3">Complete orthopedic services including joint replacement, sports medicine, spine surgery, and trauma care. Minimally invasive techniques for faster recovery.</p>
+                                    <div class="row g-2 mb-3">
+                                        <div class="col-6">
+                                            <small class="text-muted d-block">Doctors</small>
+                                            <span class="fw-bold">10 Specialists</span>
+                                        </div>
+                                        <div class="col-6">
+                                            <small class="text-muted d-block">Beds</small>
+                                            <span class="fw-bold">50 Beds</span>
+                                        </div>
+                                        <div class="col-6">
+                                            <small class="text-muted d-block">Patients/Month</small>
+                                            <span class="fw-bold">1,100+</span>
+                                        </div>
+                                        <div class="col-6">
+                                            <small class="text-muted d-block">Success Rate</small>
+                                            <span class="fw-bold text-success">97.2%</span>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex gap-2">
+                                        <a href="doctors.html" class="btn btn-outline-success btn-sm">View Doctors</a>
+                                        <a href="appointments.html" class="btn btn-success btn-sm">Book Appointment</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pediatrics -->
+                <div class="col-lg-6">
+                    <div class="department-card card border-0 shadow-sm h-100">
+                        <div class="card-body p-4">
+                            <div class="d-flex align-items-start">
+                                <div class="dept-icon bg-info bg-opacity-10 rounded-3 me-4">
+                                    <i class="bi bi-emoji-smile-fill text-info fs-1"></i>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <div class="d-flex justify-content-between align-items-start">
+                                        <div>
+                                            <h4 class="fw-bold mb-1">Pediatrics</h4>
+                                            <p class="text-muted mb-2">Children's Healthcare</p>
+                                        </div>
+                                        <span class="badge bg-success">Active</span>
+                                    </div>
+                                    <p class="text-muted mb-3">Comprehensive healthcare for infants, children, and adolescents. Child-friendly environment with specialized pediatricians and pediatric surgeons.</p>
+                                    <div class="row g-2 mb-3">
+                                        <div class="col-6">
+                                            <small class="text-muted d-block">Doctors</small>
+                                            <span class="fw-bold">15 Specialists</span>
+                                        </div>
+                                        <div class="col-6">
+                                            <small class="text-muted d-block">Beds</small>
+                                            <span class="fw-bold">40 Beds</span>
+                                        </div>
+                                        <div class="col-6">
+                                            <small class="text-muted d-block">Patients/Month</small>
+                                            <span class="fw-bold">1,500+</span>
+                                        </div>
+                                        <div class="col-6">
+                                            <small class="text-muted d-block">Success Rate</small>
+                                            <span class="fw-bold text-success">99.1%</span>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex gap-2">
+                                        <a href="doctors.html" class="btn btn-outline-info btn-sm">View Doctors</a>
+                                        <a href="appointments.html" class="btn btn-info btn-sm text-white">Book Appointment</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ophthalmology -->
+                <div class="col-lg-6">
+                    <div class="department-card card border-0 shadow-sm h-100">
+                        <div class="card-body p-4">
+                            <div class="d-flex align-items-start">
+                                <div class="dept-icon bg-warning bg-opacity-10 rounded-3 me-4">
+                                    <i class="bi bi-eye-fill text-warning fs-1"></i>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <div class="d-flex justify-content-between align-items-start">
+                                        <div>
+                                            <h4 class="fw-bold mb-1">Ophthalmology</h4>
+                                            <p class="text-muted mb-2">Eye Care & Surgery</p>
+                                        </div>
+                                        <span class="badge bg-success">Active</span>
+                                    </div>
+                                    <p class="text-muted mb-3">Complete eye care services from routine exams to advanced surgeries including LASIK, cataract removal, and glaucoma treatment.</p>
+                                    <div class="row g-2 mb-3">
+                                        <div class="col-6">
+                                            <small class="text-muted d-block">Doctors</small>
+                                            <span class="fw-bold">6 Specialists</span>
+                                        </div>
+                                        <div class="col-6">
+                                            <small class="text-muted d-block">Beds</small>
+                                            <span class="fw-bold">18 Beds</span>
+                                        </div>
+                                        <div class="col-6">
+                                            <small class="text-muted d-block">Patients/Month</small>
+                                            <span class="fw-bold">780+</span>
+                                        </div>
+                                        <div class="col-6">
+                                            <small class="text-muted d-block">Success Rate</small>
+                                            <span class="fw-bold text-success">98.9%</span>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex gap-2">
+                                        <a href="doctors.html" class="btn btn-outline-warning btn-sm">View Doctors</a>
+                                        <a href="appointments.html" class="btn btn-warning btn-sm">Book Appointment</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Emergency -->
+                <div class="col-lg-6">
+                    <div class="department-card card border-0 shadow-sm h-100">
+                        <div class="card-body p-4">
+                            <div class="d-flex align-items-start">
+                                <div class="dept-icon bg-danger bg-opacity-10 rounded-3 me-4">
+                                    <i class="bi bi-life-preserver text-danger fs-1"></i>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <div class="d-flex justify-content-between align-items-start">
+                                        <div>
+                                            <h4 class="fw-bold mb-1">Emergency Medicine</h4>
+                                            <p class="text-muted mb-2">24/7 Emergency Care</p>
+                                        </div>
+                                        <span class="badge bg-danger">24/7</span>
+                                    </div>
+                                    <p class="text-muted mb-3">Round-the-clock emergency services with trauma care, critical care unit, and rapid response team. Equipped with advanced life support systems.</p>
+                                    <div class="row g-2 mb-3">
+                                        <div class="col-6">
+                                            <small class="text-muted d-block">Doctors</small>
+                                            <span class="fw-bold">20 On-Call</span>
+                                        </div>
+                                        <div class="col-6">
+                                            <small class="text-muted d-block">Beds</small>
+                                            <span class="fw-bold">35 Beds</span>
+                                        </div>
+                                        <div class="col-6">
+                                            <small class="text-muted d-block">Patients/Month</small>
+                                            <span class="fw-bold">2,500+</span>
+                                        </div>
+                                        <div class="col-6">
+                                            <small class="text-muted d-block">Response Time</small>
+                                            <span class="fw-bold text-success">&lt; 5 min</span>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex gap-2">
+                                        <a href="doctors.html" class="btn btn-outline-danger btn-sm">View Team</a>
+                                        <span class="text-danger fw-bold"><i class="bi bi-telephone-fill me-1"></i>Emergency: 911</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- More Departments -->
+            <div class="text-center mt-5">
+                <h3 class="fw-bold mb-4">Additional Departments</h3>
+                <div class="row g-3">
+                    <div class="col-lg-3 col-md-4 col-6">
+                        <div class="card border-0 shadow-sm p-3">
+                            <i class="bi bi-clipboard2-pulse text-primary fs-2 mb-2"></i>
+                            <h6 class="fw-bold mb-1">Laboratory</h6>
+                            <small class="text-muted">Diagnostic Testing</small>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-4 col-6">
+                        <div class="card border-0 shadow-sm p-3">
+                            <i class="bi bi-radioactive text-warning fs-2 mb-2"></i>
+                            <h6 class="fw-bold mb-1">Radiology</h6>
+                            <small class="text-muted">Imaging Services</small>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-4 col-6">
+                        <div class="card border-0 shadow-sm p-3">
+                            <i class="bi bi-capsule-pill text-success fs-2 mb-2"></i>
+                            <h6 class="fw-bold mb-1">Pharmacy</h6>
+                            <small class="text-muted">24/7 Medication</small>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-4 col-6">
+                        <div class="card border-0 shadow-sm p-3">
+                            <i class="bi bi-bandaid-fill text-danger fs-2 mb-2"></i>
+                            <h6 class="fw-bold mb-1">Surgery</h6>
+                            <small class="text-muted">Operating Theaters</small>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-4 col-6">
+                        <div class="card border-0 shadow-sm p-3">
+                            <i class="bi bi-heart-fill text-danger fs-2 mb-2"></i>
+                            <h6 class="fw-bold mb-1">ICU</h6>
+                            <small class="text-muted">Critical Care</small>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-4 col-6">
+                        <div class="card border-0 shadow-sm p-3">
+                            <i class="bi bi-person-walking text-info fs-2 mb-2"></i>
+                            <h6 class="fw-bold mb-1">Physiotherapy</h6>
+                            <small class="text-muted">Rehabilitation</small>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-4 col-6">
+                        <div class="card border-0 shadow-sm p-3">
+                            <i class="bi bi-ear-fill text-warning fs-2 mb-2"></i>
+                            <h6 class="fw-bold mb-1">ENT</h6>
+                            <small class="text-muted">Ear, Nose & Throat</small>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-4 col-6">
+                        <div class="card border-0 shadow-sm p-3">
+                            <i class="bi bi-shield-plus text-success fs-2 mb-2"></i>
+                            <h6 class="fw-bold mb-1">Oncology</h6>
+                            <small class="text-muted">Cancer Care</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Add Department Modal -->
+    <div class="modal fade" id="addDepartmentModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold"><i class="bi bi-building-add me-2 text-primary"></i>Add New Department</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form class="needs-validation" novalidate>
+                        <div class="mb-3">
+                            <label class="form-label">Department Name *</label>
+                            <input type="text" class="form-control" placeholder="Enter department name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Description</label>
+                            <textarea class="form-control" rows="3" placeholder="Brief description of the department..."></textarea>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Number of Doctors</label>
+                                <input type="number" class="form-control" placeholder="0">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Number of Beds</label>
+                                <input type="number" class="form-control" placeholder="0">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Department Head</label>
+                            <select class="form-select">
+                                <option value="">Select department head</option>
+                                <option value="dr-smith">Dr. Sarah Smith</option>
+                                <option value="dr-chen">Dr. Michael Chen</option>
+                                <option value="dr-brown">Dr. Emily Brown</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Status</label>
+                            <select class="form-select">
+                                <option value="active">Active</option>
+                                <option value="inactive">Inactive</option>
+                                <option value="maintenance">Under Maintenance</option>
+                            </select>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" onclick="HospitalSystem.showNotification('Department added successfully!', 'success')">Add Department</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="mb-0">&copy; 2024 MediCare Pro. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <a href="#" class="text-white-50 text-decoration-none me-3">Privacy Policy</a>
+                    <a href="#" class="text-white-50 text-decoration-none">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

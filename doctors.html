@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctors - MediCare Pro</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <i class="bi bi-hospital-fill me-2 fs-3"></i>
+                <span class="fw-bold">MediCare Pro</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="patients.html">Patients</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="doctors.html">Doctors</a></li>
+                    <li class="nav-item"><a class="nav-link" href="appointments.html">Appointments</a></li>
+                    <li class="nav-item"><a class="nav-link" href="departments.html">Departments</a></li>
+                    <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+                <div class="ms-lg-3 mt-2 mt-lg-0">
+                    <a href="login.html" class="btn btn-light btn-sm">Login</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h1 class="fw-bold mb-2">Our Doctors</h1>
+                    <p class="mb-0 text-white-50">Meet our team of experienced healthcare professionals</p>
+                </div>
+                <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
+                    <button class="btn btn-light" data-bs-toggle="modal" data-bs-target="#addDoctorModal">
+                        <i class="bi bi-person-plus-fill me-2"></i>Add Doctor
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Doctor Stats -->
+    <section class="py-4 bg-light">
+        <div class="container">
+            <div class="row g-3">
+                <div class="col-lg-3 col-md-6">
+                    <div class="stats-card">
+                        <i class="bi bi-person-badge-fill text-primary fs-2 mb-2"></i>
+                        <div class="stats-number">62</div>
+                        <p class="text-muted mb-0">Total Doctors</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="stats-card">
+                        <i class="bi bi-check-circle-fill text-success fs-2 mb-2"></i>
+                        <div class="stats-number text-success">48</div>
+                        <p class="text-muted mb-0">Available Now</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="stats-card">
+                        <i class="bi bi-calendar-check-fill text-info fs-2 mb-2"></i>
+                        <div class="stats-number text-info">156</div>
+                        <p class="text-muted mb-0">Appointments Today</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="stats-card">
+                        <i class="bi bi-star-fill text-warning fs-2 mb-2"></i>
+                        <div class="stats-number text-warning">4.8</div>
+                        <p class="text-muted mb-0">Average Rating</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Doctors Grid -->
+    <section class="py-5">
+        <div class="container">
+            <!-- Filters -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body">
+                    <div class="row g-3 align-items-center">
+                        <div class="col-lg-4">
+                            <div class="search-box">
+                                <i class="bi bi-search search-icon"></i>
+                                <input type="text" class="form-control" placeholder="Search doctors by name or specialty...">
+                            </div>
+                        </div>
+                        <div class="col-lg-8">
+                            <div class="d-flex flex-wrap gap-2 justify-content-lg-end">
+                                <button class="btn btn-outline-primary filter-btn active">All Doctors</button>
+                                <button class="btn btn-outline-primary filter-btn">Cardiology</button>
+                                <button class="btn btn-outline-primary filter-btn">Neurology</button>
+                                <button class="btn btn-outline-primary filter-btn">Orthopedics</button>
+                                <button class="btn btn-outline-primary filter-btn">Pediatrics</button>
+                                <div class="dropdown">
+                                    <button class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                                        <i class="bi bi-funnel-fill me-1"></i>More
+                                    </button>
+                                    <ul class="dropdown-menu">
+                                        <li><a class="dropdown-item" href="#">Ophthalmology</a></li>
+                                        <li><a class="dropdown-item" href="#">Dermatology</a></li>
+                                        <li><a class="dropdown-item" href="#">Psychiatry</a></li>
+                                        <li><hr class="dropdown-divider"></li>
+                                        <li><a class="dropdown-item" href="#">Available Today</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Doctors Cards -->
+            <div class="row g-4">
+                <!-- Doctor 1 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="doctor-card card border-0 shadow-sm h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="doctor-avatar bg-primary text-white mx-auto mb-3">SS</div>
+                            <h5 class="card-title fw-bold">Dr. Sarah Smith</h5>
+                            <p class="text-primary fw-semibold mb-2">Cardiologist</p>
+                            <div class="mb-3">
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <span class="ms-1 text-muted">(4.9)</span>
+                            </div>
+                            <p class="card-text text-muted small mb-3">15+ years experience in interventional cardiology and heart failure management.</p>
+                            <div class="d-flex justify-content-center gap-2 mb-3">
+                                <span class="badge bg-success">Available</span>
+                                <span class="badge bg-info">$200/consult</span>
+                            </div>
+                            <div class="d-flex gap-2">
+                                <button class="btn btn-primary flex-fill" data-bs-toggle="modal" data-bs-target="#bookAppointmentModal">
+                                    <i class="bi bi-calendar-plus me-1"></i>Book
+                                </button>
+                                <button class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#viewDoctorModal">
+                                    <i class="bi bi-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-light">
+                            <div class="d-flex justify-content-between text-muted small">
+                                <span><i class="bi bi-people-fill me-1"></i>1,234 patients</span>
+                                <span><i class="bi bi-clock-fill me-1"></i>9:00 AM - 5:00 PM</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Doctor 2 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="doctor-card card border-0 shadow-sm h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="doctor-avatar bg-success text-white mx-auto mb-3">MC</div>
+                            <h5 class="card-title fw-bold">Dr. Michael Chen</h5>
+                            <p class="text-success fw-semibold mb-2">Neurologist</p>
+                            <div class="mb-3">
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-half text-warning"></i>
+                                <span class="ms-1 text-muted">(4.7)</span>
+                            </div>
+                            <p class="card-text text-muted small mb-3">Specialist in stroke treatment, epilepsy, and neurodegenerative diseases.</p>
+                            <div class="d-flex justify-content-center gap-2 mb-3">
+                                <span class="badge bg-warning text-dark">In Surgery</span>
+                                <span class="badge bg-info">$250/consult</span>
+                            </div>
+                            <div class="d-flex gap-2">
+                                <button class="btn btn-primary flex-fill" data-bs-toggle="modal" data-bs-target="#bookAppointmentModal">
+                                    <i class="bi bi-calendar-plus me-1"></i>Book
+                                </button>
+                                <button class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#viewDoctorModal">
+                                    <i class="bi bi-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-light">
+                            <div class="d-flex justify-content-between text-muted small">
+                                <span><i class="bi bi-people-fill me-1"></i>987 patients</span>
+                                <span><i class="bi bi-clock-fill me-1"></i>10:00 AM - 6:00 PM</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Doctor 3 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="doctor-card card border-0 shadow-sm h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="doctor-avatar bg-info text-white mx-auto mb-3">EB</div>
+                            <h5 class="card-title fw-bold">Dr. Emily Brown</h5>
+                            <p class="text-info fw-semibold mb-2">Orthopedic Surgeon</p>
+                            <div class="mb-3">
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <span class="ms-1 text-muted">(5.0)</span>
+                            </div>
+                            <p class="card-text text-muted small mb-3">Expert in joint replacement, sports injuries, and minimally invasive surgery.</p>
+                            <div class="d-flex justify-content-center gap-2 mb-3">
+                                <span class="badge bg-success">Available</span>
+                                <span class="badge bg-info">$180/consult</span>
+                            </div>
+                            <div class="d-flex gap-2">
+                                <button class="btn btn-primary flex-fill" data-bs-toggle="modal" data-bs-target="#bookAppointmentModal">
+                                    <i class="bi bi-calendar-plus me-1"></i>Book
+                                </button>
+                                <button class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#viewDoctorModal">
+                                    <i class="bi bi-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-light">
+                            <div class="d-flex justify-content-between text-muted small">
+                                <span><i class="bi bi-people-fill me-1"></i>1,567 patients</span>
+                                <span><i class="bi bi-clock-fill me-1"></i>8:00 AM - 4:00 PM</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Doctor 4 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="doctor-card card border-0 shadow-sm h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="doctor-avatar bg-warning text-white mx-auto mb-3">JM</div>
+                            <h5 class="card-title fw-bold">Dr. James Miller</h5>
+                            <p class="text-warning fw-semibold mb-2">Pediatrician</p>
+                            <div class="mb-3">
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <span class="ms-1 text-muted">(4.8)</span>
+                            </div>
+                            <p class="card-text text-muted small mb-3">Dedicated to children's health with 12+ years of pediatric experience.</p>
+                            <div class="d-flex justify-content-center gap-2 mb-3">
+                                <span class="badge bg-success">Available</span>
+                                <span class="badge bg-info">$150/consult</span>
+                            </div>
+                            <div class="d-flex gap-2">
+                                <button class="btn btn-primary flex-fill" data-bs-toggle="modal" data-bs-target="#bookAppointmentModal">
+                                    <i class="bi bi-calendar-plus me-1"></i>Book
+                                </button>
+                                <button class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#viewDoctorModal">
+                                    <i class="bi bi-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-light">
+                            <div class="d-flex justify-content-between text-muted small">
+                                <span><i class="bi bi-people-fill me-1"></i>2,341 patients</span>
+                                <span><i class="bi bi-clock-fill me-1"></i>9:00 AM - 5:00 PM</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Doctor 5 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="doctor-card card border-0 shadow-sm h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="doctor-avatar bg-danger text-white mx-auto mb-3">LW</div>
+                            <h5 class="card-title fw-bold">Dr. Lisa Wang</h5>
+                            <p class="text-danger fw-semibold mb-2">Ophthalmologist</p>
+                            <div class="mb-3">
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-half text-warning"></i>
+                                <span class="ms-1 text-muted">(4.6)</span>
+                            </div>
+                            <p class="card-text text-muted small mb-3">Specialized in cataract surgery, glaucoma treatment, and vision correction.</p>
+                            <div class="d-flex justify-content-center gap-2 mb-3">
+                                <span class="badge bg-secondary">On Leave</span>
+                                <span class="badge bg-info">$220/consult</span>
+                            </div>
+                            <div class="d-flex gap-2">
+                                <button class="btn btn-outline-secondary flex-fill" disabled>
+                                    <i class="bi bi-calendar-x me-1"></i>Unavailable
+                                </button>
+                                <button class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#viewDoctorModal">
+                                    <i class="bi bi-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-light">
+                            <div class="d-flex justify-content-between text-muted small">
+                                <span><i class="bi bi-people-fill me-1"></i>876 patients</span>
+                                <span><i class="bi bi-clock-fill me-1"></i>10:00 AM - 6:00 PM</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Doctor 6 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="doctor-card card border-0 shadow-sm h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="doctor-avatar bg-secondary text-white mx-auto mb-3">RJ</div>
+                            <h5 class="card-title fw-bold">Dr. Robert Johnson</h5>
+                            <p class="text-secondary fw-semibold mb-2">General Physician</p>
+                            <div class="mb-3">
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <span class="ms-1 text-muted">(4.9)</span>
+                            </div>
+                            <p class="card-text text-muted small mb-3">Comprehensive primary care with focus on preventive medicine.</p>
+                            <div class="d-flex justify-content-center gap-2 mb-3">
+                                <span class="badge bg-success">Available</span>
+                                <span class="badge bg-info">$120/consult</span>
+                            </div>
+                            <div class="d-flex gap-2">
+                                <button class="btn btn-primary flex-fill" data-bs-toggle="modal" data-bs-target="#bookAppointmentModal">
+                                    <i class="bi bi-calendar-plus me-1"></i>Book
+                                </button>
+                                <button class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#viewDoctorModal">
+                                    <i class="bi bi-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-light">
+                            <div class="d-flex justify-content-between text-muted small">
+                                <span><i class="bi bi-people-fill me-1"></i>3,102 patients</span>
+                                <span><i class="bi bi-clock-fill me-1"></i>8:00 AM - 6:00 PM</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pagination -->
+            <div class="d-flex justify-content-center mt-5">
+                <nav aria-label="Doctors pagination">
+                    <ul class="pagination">
+                        <li class="page-item disabled">
+                            <a class="page-link" href="#" tabindex="-1">Previous</a>
+                        </li>
+                        <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                        <li class="page-item"><a class="page-link" href="#">2</a></li>
+                        <li class="page-item"><a class="page-link" href="#">3</a></li>
+                        <li class="page-item">
+                            <a class="page-link" href="#">Next</a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </section>
+
+    <!-- View Doctor Modal -->
+    <div class="modal fade" id="viewDoctorModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title fw-bold"><i class="bi bi-person-badge-fill me-2"></i>Doctor Profile</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-4 text-center">
+                            <div class="doctor-avatar bg-primary text-white mx-auto mb-3" style="width: 120px; height: 120px; font-size: 3rem; display: flex; align-items: center; justify-content: center;">SS</div>
+                            <h5 class="fw-bold">Dr. Sarah Smith</h5>
+                            <p class="text-primary fw-semibold">Cardiologist</p>
+                            <div class="mb-3">
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <i class="bi bi-star-fill text-warning"></i>
+                                <span class="ms-1">(4.9)</span>
+                            </div>
+                            <span class="badge bg-success">Available Now</span>
+                        </div>
+                        <div class="col-md-8">
+                            <h6 class="fw-bold mb-3">About</h6>
+                            <p class="text-muted">Dr. Sarah Smith is a board-certified cardiologist with over 15 years of experience in interventional cardiology and heart failure management. She completed her medical degree at Harvard Medical School and residency at Johns Hopkins Hospital.</p>
+                            
+                            <h6 class="fw-bold mb-3">Education & Training</h6>
+                            <ul class="list-unstyled text-muted">
+                                <li><i class="bi bi-check-circle-fill text-success me-2"></i>MD - Harvard Medical School</li>
+                                <li><i class="bi bi-check-circle-fill text-success me-2"></i>Residency - Johns Hopkins Hospital</li>
+                                <li><i class="bi bi-check-circle-fill text-success me-2"></i>Fellowship - Cleveland Clinic</li>
+                                <li><i class="bi bi-check-circle-fill text-success me-2"></i>Board Certified - American Board of Internal Medicine</li>
+                            </ul>
+
+                            <h6 class="fw-bold mb-3">Specializations</h6>
+                            <div class="d-flex flex-wrap gap-2">
+                                <span class="badge bg-primary">Interventional Cardiology</span>
+                                <span class="badge bg-primary">Heart Failure</span>
+                                <span class="badge bg-primary">Cardiac Catheterization</span>
+                                <span class="badge bg-primary">Echocardiography</span>
+                            </div>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <h6 class="fw-bold mb-3">Working Hours</h6>
+                            <ul class="list-unstyled text-muted">
+                                <li class="d-flex justify-content-between"><span>Monday - Friday</span><span>9:00 AM - 5:00 PM</span></li>
+                                <li class="d-flex justify-content-between"><span>Saturday</span><span>10:00 AM - 2:00 PM</span></li>
+                                <li class="d-flex justify-content-between"><span>Sunday</span><span>Closed</span></li>
+                            </ul>
+                        </div>
+                        <div class="col-md-4">
+                            <h6 class="fw-bold mb-3">Contact</h6>
+                            <ul class="list-unstyled text-muted">
+                                <li><i class="bi bi-envelope me-2"></i>sarah.smith@medicare.com</li>
+                                <li><i class="bi bi-telephone me-2"></i>+1 (555) 111-2222</li>
+                                <li><i class="bi bi-building me-2"></i>Room 301, Cardiology Wing</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-4">
+                            <h6 class="fw-bold mb-3">Statistics</h6>
+                            <ul class="list-unstyled text-muted">
+                                <li class="d-flex justify-content-between"><span>Patients Treated</span><span class="fw-bold">1,234</span></li>
+                                <li class="d-flex justify-content-between"><span>Experience</span><span class="fw-bold">15+ years</span></li>
+                                <li class="d-flex justify-content-between"><span>Success Rate</span><span class="fw-bold text-success">98.5%</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#bookAppointmentModal">
+                        <i class="bi bi-calendar-plus me-2"></i>Book Appointment
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Book Appointment Modal -->
+    <div class="modal fade" id="bookAppointmentModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold"><i class="bi bi-calendar-plus-fill me-2 text-primary"></i>Book Appointment</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form class="needs-validation" novalidate>
+                        <div class="mb-3">
+                            <label class="form-label">Select Doctor *</label>
+                            <select class="form-select" required>
+                                <option value="">Choose a doctor</option>
+                                <option value="dr-smith" selected>Dr. Sarah Smith - Cardiology</option>
+                                <option value="dr-chen">Dr. Michael Chen - Neurology</option>
+                                <option value="dr-brown">Dr. Emily Brown - Orthopedics</option>
+                                <option value="dr-miller">Dr. James Miller - Pediatrics</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Patient Name *</label>
+                            <input type="text" class="form-control" placeholder="Enter patient name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Phone Number *</label>
+                            <input type="tel" class="form-control" placeholder="Enter phone number" required>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Date *</label>
+                                <input type="date" class="form-control" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Time *</label>
+                                <select class="form-select" required>
+                                    <option value="">Select time</option>
+                                    <option value="09:00">9:00 AM</option>
+                                    <option value="09:30">9:30 AM</option>
+                                    <option value="10:00">10:00 AM</option>
+                                    <option value="10:30">10:30 AM</option>
+                                    <option value="11:00">11:00 AM</option>
+                                    <option value="11:30">11:30 AM</option>
+                                    <option value="14:00">2:00 PM</option>
+                                    <option value="14:30">2:30 PM</option>
+                                    <option value="15:00">3:00 PM</option>
+                                    <option value="15:30">3:30 PM</option>
+                                    <option value="16:00">4:00 PM</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Reason for Visit *</label>
+                            <textarea class="form-control" rows="3" placeholder="Briefly describe your symptoms or reason for visit..." required></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Appointment Type</label>
+                            <select class="form-select">
+                                <option value="consultation">General Consultation</option>
+                                <option value="followup">Follow-up Visit</option>
+                                <option value="emergency">Emergency</option>
+                                <option value="checkup">Routine Checkup</option>
+                            </select>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" onclick="HospitalSystem.showNotification('Appointment booked successfully!', 'success')">Confirm Booking</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="mb-0">&copy; 2024 MediCare Pro. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <a href="#" class="text-white-50 text-decoration-none me-3">Privacy Policy</a>
+                    <a href="#" class="text-white-50 text-decoration-none">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
